@@ -7,17 +7,28 @@ public class RecursionStrings {
      * Keine Schleifen erlaubt!
      */
     public static boolean isPalindrome(String s) {
-        // TODO
-        return false;
+        if (s.length() <= 1) {
+            return true;
+        }
+        if (s.charAt(0) != s.charAt(s.length() - 1)) {
+            return false;
+        }
+        return isPalindrome(s.substring(1, s.length() - 1));
     }
 
     /**
      * Liefert rekursiv das größte Element von arr (arr hat mindestens ein Element).
-     * Keine Schleifen erlaubt! Tipp: Hilfsmethode mit zusätzlichem Index-Parameter.
+     * Keine Schleifen erlaubt!
      */
     public static int max(int[] arr) {
-        // TODO
-        return 0;
+        return max(arr, 0);
+    }
+
+    private static int max(int[] arr, int from) {
+        if (from == arr.length - 1) {
+            return arr[from];
+        }
+        return Math.max(arr[from], max(arr, from + 1));
     }
 
     /**
@@ -25,7 +36,33 @@ public class RecursionStrings {
      * Schleifen erlaubt.
      */
     public static String compress(String s) {
-        // TODO
-        return "";
+        String result = "";
+        int i = 0;
+        while (i < s.length()) {
+            char c = s.charAt(i);
+            int count = 0;
+            while (i < s.length() && s.charAt(i) == c) {
+                count++;
+                i++;
+            }
+            result += c + "" + count;
+        }
+        return result;
     }
+
+    // Alternative zu compress: eine Schleife, Zähler zurücksetzen bei Wechsel
+    // public static String compress(String s) {
+    //     if (s.isEmpty()) return "";
+    //     String result = "";
+    //     int count = 1;
+    //     for (int i = 1; i < s.length(); i++) {
+    //         if (s.charAt(i) == s.charAt(i - 1)) {
+    //             count++;
+    //         } else {
+    //             result += s.charAt(i - 1) + "" + count;
+    //             count = 1;
+    //         }
+    //     }
+    //     return result + s.charAt(s.length() - 1) + count;
+    // }
 }
